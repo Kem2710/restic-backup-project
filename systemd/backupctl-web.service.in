@@ -1,0 +1,20 @@
+# backupctl-console-managed-v1
+[Unit]
+Description=Restic Backup Console - web
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=exec
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=150
+KillMode=mixed
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=backupctl-web
+@RUNTIME@
+
+[Install]
+WantedBy=default.target

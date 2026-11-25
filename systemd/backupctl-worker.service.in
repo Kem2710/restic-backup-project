@@ -1,0 +1,20 @@
+# backupctl-console-managed-v1
+[Unit]
+Description=Restic Backup Console - worker
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=exec
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+KillMode=mixed
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=backupctl-worker
+@RUNTIME@
+
+[Install]
+WantedBy=default.target

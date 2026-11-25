@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Test-only systemctl double; never controls the user's real manager.
+set -Eeuo pipefail
+scenario=${MOCK_SYSTEMD_CASE:-disabled}
+if [[ $* == *show-environment* ]]; then
+    [[ $scenario != unreachable ]]; exit
+fi
+if [[ $* != *' show '* ]]; then printf 'Unexpected mock call\n' >&2; exit 99; fi
+[[ $scenario != query_failed ]] || { printf 'Synthetic D-Bus query failure\n' >&2; exit 1; }
+unit=${!#}
+printf 'Id=%s\n' "$unit"
+if [[ $scenario == missing ]]; then
+    printf 'LoadState=not-found\nActiveState=inactive\nSubState=dead\n'; exit 0
+fi
+printf 'LoadState=loaded\n'
+if [[ $unit == backupctl.timer ]]; then
+    if [[ $scenario == waiting || $scenario == succeeded || $scenario == failed || $scenario == running ]]; then
+        printf 'UnitFileState=enabled\nActiveState=active\nSubState=waiting\nNextElapseUSecRealtime=Wed 2026-11-18 02:00:00 +07\n'
+    else printf 'UnitFileState=disabled\nActiveState=inactive\nSubState=dead\nNextElapseUSecRealtime=0\n'; fi
+    printf 'TimersCalendar={ OnCalendar=*-*-* 02:00:00 ; next_elapse=(null) }\nLastTriggerUSec=0\nResult=success\n'
+else
+    printf 'UnitFileState=static\n'
+    case $scenario in
+        running) printf 'ActiveState=activating\nSubState=start\nResult=success\nExecMainStatus=0\n' ;;
+        succeeded) printf 'ActiveState=inactive\nSubState=dead\nResult=success\nExecMainStatus=0\nExecMainStartTimestamp=Tue 2026-11-17 20:00:00 +07\nExecMainExitTimestamp=Tue 2026-11-17 20:00:02 +07\n' ;;
+        failed) printf 'ActiveState=failed\nSubState=failed\nResult=exit-code\nExecMainStatus=3\nExecMainStartTimestamp=Tue 2026-11-17 20:00:00 +07\n' ;;
+        *) printf 'ActiveState=inactive\nSubState=dead\nResult=success\nExecMainStatus=0\nExecMainStartTimestamp=0\nExecMainExitTimestamp=\n' ;;
+    esac
+fi

@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily backupctl backup (no retention)
+
+[Timer]
+Unit=backupctl.service
+Persistent=true
+RandomizedDelaySec=5m
+AccuracySec=1m

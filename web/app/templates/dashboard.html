@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block body_attributes %}data-page="{{ page }}"{% endblock %}
+{% block scripts %}<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js" defer></script><script src="/static/dashboard.js" type="module"></script>{% endblock %}
+{% block body %}
+<a class="skip-link" href="#main-content">Chuyển đến nội dung</a>
+<aside class="sidebar" id="sidebar" aria-label="Thanh điều hướng">
+  <a class="brand" href="/dashboard"><span class="brand-symbol">{{ icon('database') }}</span><span>Restic<span class="brand-subtitle">BACKUP CONSOLE</span></span></a>
+  <div class="sidebar-section">KHÔNG GIAN QUẢN TRỊ</div>
+  <nav aria-label="Điều hướng chính">
+    {% for key, name, glyph in [('dashboard','Tổng quan','grid'),('snapshots','Snapshot','layers'),('jobs','Tác vụ','server'),('audit','Nhật ký','list'),('schedule','Lịch sao lưu','calendar'),('policy','Chính sách','shield')] %}
+    <a href="/{{ key }}" class="nav-item {% if page == key or (page == 'snapshot-files' and key == 'snapshots') or (page == 'ai-analysis' and key == 'jobs') %}active{% endif %}" {% if page == key or (page == 'snapshot-files' and key == 'snapshots') or (page == 'ai-analysis' and key == 'jobs') %}aria-current="page"{% endif %}>{{ icon(glyph) }}<span>{{ name }}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="sidebar-bottom"><span class="sidebar-small-icon">{{ icon('shield') }}</span><strong>{% if allow_policy_changes or allow_schedule_control or allow_maintenance_jobs %}Quyền quản trị được bật{% elif allow_backup_jobs and allow_restore_jobs %}Sao lưu & khôi phục{% elif allow_restore_jobs %}Cho phép khôi phục{% elif allow_backup_jobs %}Cho phép sao lưu{% else %}Chế độ chỉ xem{% endif %}</strong><p>{% if allow_policy_changes or allow_schedule_control or allow_maintenance_jobs %}Quyền hiện tại: {% if allow_backup_jobs %}sao lưu; {% endif %}{% if allow_restore_jobs %}khôi phục; {% endif %}{% if allow_policy_changes %}chính sách; {% endif %}{% if allow_schedule_control %}lịch; {% endif %}{% if allow_maintenance_jobs %}bảo trì{% endif %}.{% elif allow_restore_jobs %}Khôi phục vào thư mục mới qua worker riêng. Không ghi đè nguồn.{% elif allow_backup_jobs %}Sao lưu qua worker riêng. Xác nhận kho và nguồn trước khi gửi.{% else %}Theo dõi dữ liệu. Các bản sao và lịch chạy luôn được giữ nguyên.{% endif %}</p>{% if allow_ai_analysis %}<p class="sidebar-ai-permission">AI hỗ trợ được bật · Luôn xác nhận trước khi gửi.</p>{% endif %}<div class="sidebar-environment">{{ icon('server') }} Ubuntu · Kho cục bộ</div></div>
+</aside>
+<button id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Đóng điều hướng" hidden></button>
+<div class="workspace">
+  <header class="topbar">
+    <div class="topbar-left"><button id="sidebar-toggle" class="icon-button mobile-menu" aria-label="Mở điều hướng" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}</button><span class="topbar-system">Restic Backup Console</span><span class="topbar-divider"></span><span class="topbar-description">Quản lý sao lưu và khôi phục trên Ubuntu</span></div>
+    <div class="account-wrap"><button id="account-toggle" class="account-button" aria-expanded="false" aria-controls="account-menu"><span class="avatar">{{ icon('user') }}</span><span id="account-name">Tài khoản</span>{{ icon('chevron') }}</button><div id="account-menu" class="account-menu" hidden><span>Phiên quản trị viên</span><button id="logout-button">{{ icon('logout') }} Đăng xuất</button></div></div>
+  </header>
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div class="page-heading"><div><div class="eyebrow">QUẢN LÝ DỮ LIỆU / {{ title | upper }}</div><h1>{{ title }}</h1><p>{{ description }}</p></div><div class="page-actions"><button id="backup-button" class="btn btn-backup" hidden>{{ icon('database') }} Sao lưu ngay</button><button id="refresh-button" class="btn btn-primary refresh-button">{{ icon('refresh', 'refresh-icon') }}<span class="spinner-border spinner-border-sm" aria-hidden="true" hidden></span><span>Làm mới</span></button></div></div>
+    <div class="update-bar"><span id="last-updated">{{ icon('clock') }}Chưa lấy dữ liệu</span><label class="auto-refresh"><input type="checkbox" class="form-check-input" id="auto-refresh" checked> <span id="auto-refresh-label">Tự làm mới mỗi 30 giây</span></label></div>
+    <div id="query-notice" role="status" hidden></div>
+    <div id="data-area" aria-busy="true">
+      <div class="loading-shell" aria-label="Đang tải dữ liệu"><span class="visually-hidden">Đang tải dữ liệu…</span><div class="loading-cards">{% for _ in range(4) %}<div class="loading-card"><div class="skeleton short"></div><div class="skeleton"></div><div class="skeleton medium"></div></div>{% endfor %}</div><div class="loading-panel"><div class="skeleton medium"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div></div>
+    </div>
+    <footer class="page-footer"><span>Restic Backup Console</span><span>Dữ liệu từ hệ thống của bạn · {% if allow_backup_jobs or allow_restore_jobs or allow_policy_changes or allow_schedule_control or allow_maintenance_jobs %}Tác vụ qua hàng đợi có xác nhận{% else %}Không thay đổi bản sao qua giao diện{% endif %}</span></footer>
+  </main>
+</div>
+<dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-heading"><div><div class="eyebrow">THÔNG TIN BẢN GHI</div><h2 id="detail-title">Chi tiết</h2></div><button id="close-detail" class="icon-button" aria-label="Đóng chi tiết">{{ icon('close') }}</button></div><div id="detail-body"></div></dialog>
+{% endblock %}

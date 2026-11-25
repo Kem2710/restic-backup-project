@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup user data with backupctl and Restic
+Documentation=https://restic.readthedocs.io/
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=true
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"

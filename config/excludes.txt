@@ -1,0 +1,4 @@
+# Restic patterns, one per line. This file contains no passwords.
+*.tmp
+*.swp
+.cache

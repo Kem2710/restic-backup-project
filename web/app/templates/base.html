@@ -1,0 +1,19 @@
+{% macro icon(name, extra='') -%}<svg class="icon {{ extra }}" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>{%- endmacro %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ title }} · Restic Backup Console</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/console.css">
+  {% block scripts %}{% endblock %}
+</head>
+<body {% block body_attributes %}{% endblock %}>
+{% block body %}{% endblock %}
+<div class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite">
+  <div id="feedback-toast" class="toast" role="status" aria-atomic="true"><div class="toast-body" id="toast-text"></div></div>
+</div>
+</body>
+</html>

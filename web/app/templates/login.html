@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block body_attributes %}class="login-page"{% endblock %}
+{% block scripts %}<script src="/login.js" type="module"></script>{% endblock %}
+{% block body %}
+<main class="login-layout">
+  <section class="login-intro" aria-label="Giới thiệu hệ thống">
+    <a class="brand" href="/login"><span class="brand-symbol">{{ icon('database') }}</span><span>Restic<span class="brand-subtitle">BACKUP CONSOLE</span></span></a>
+    <div class="login-story"><div class="intro-label">DỮ LIỆU CỦA BẠN. AN TÂM CỦA BẠN.</div><h1>Mỗi bản sao.<br>Một sự an tâm.</h1><p>Một nơi để theo dõi bản sao, kiểm tra nhật ký và nắm rõ lịch sao lưu trên Ubuntu.</p><div class="backup-illustration" aria-hidden="true"><div class="illustration-orbit"></div><div class="illustration-storage">{{ icon('database') }}</div><span class="illustration-check">{{ icon('check') }}</span><span class="illustration-folder one">{{ icon('folder') }}</span><span class="illustration-folder two">{{ icon('layers') }}</span></div><div class="intro-points"><span>{{ icon('shield') }} Truy cập được bảo vệ</span><span>{{ icon('server') }} Vận hành trên máy của bạn</span></div></div>
+    <span class="login-intro-footer">Quản lý sao lưu và khôi phục trên Ubuntu</span>
+  </section>
+  <section class="login-form-area"><div class="login-card"><span class="login-welcome">CHÀO MỪNG TRỞ LẠI</span><h2>Đăng nhập hệ thống</h2><p class="login-subtext">Sử dụng tài khoản quản trị viên của bạn để tiếp tục.</p><div id="login-notice" class="notice" role="alert" hidden></div>
+    <form id="login-form">
+      <div class="mb-4"><label for="username" class="form-label">Tên đăng nhập</label><div class="input-icon">{{ icon('user') }}<input id="username" name="username" class="form-control" autocomplete="username" maxlength="64" placeholder="Nhập tên đăng nhập" required autofocus></div></div>
+      <div class="mb-4"><label for="password" class="form-label">Mật khẩu</label><div class="input-icon password-input">{{ icon('lock') }}<input id="password" name="password" class="form-control" type="password" autocomplete="current-password" maxlength="1024" placeholder="Nhập mật khẩu của bạn" required><button id="toggle-password" type="button" class="icon-button" aria-label="Hiện mật khẩu" aria-pressed="false">{{ icon('eye') }}</button></div></div>
+      <button id="login-submit" type="submit" class="btn btn-primary w-100 login-submit"><span class="spinner-border spinner-border-sm" hidden aria-hidden="true"></span><span>Đăng nhập</span></button>
+    </form><p class="login-security">{{ icon('shield') }} Phiên đăng nhập được bảo vệ trên máy của bạn.</p><div class="login-help">Chưa có tài khoản? Tạo quản trị viên bằng công cụ dòng lệnh của dự án.</div>
+  </div><div class="login-bottom">Restic Backup Console <span>Chỉ xem dữ liệu · Không thay đổi bản sao</span></div></section>
+</main>
+{% endblock %}
