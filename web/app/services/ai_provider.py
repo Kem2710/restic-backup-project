@@ -75,15 +75,23 @@ def read_key(settings):
             raise ProviderFailure("key_invalid")
         # Key không được nằm trong nguồn/kho đang sao lưu hoặc runtime chứa DB.
         config = json.loads(settings.backup_config.read_text())
+        if not isinstance(config, dict):
+            raise ProviderFailure("key_invalid")
+        sources = config.get("sources")
+        repository = config.get("repository")
+        if (
+            not isinstance(sources, list)
+            or not sources
+            or not all(isinstance(p, str) and Path(p).is_absolute() for p in sources)
+            or not isinstance(repository, str)
+            or not Path(repository).is_absolute()
+        ):
+            raise ProviderFailure("key_invalid")
         protected = [
             PROJECT_ROOT,
             settings.runtime_dir,
             settings.backup_state,
-            *[
-                Path(p).resolve()
-                for p in [config.get("repository"), *config.get("sources", [])]
-                if isinstance(p, str)
-            ],
+            *(Path(p).resolve() for p in [repository, *sources]),
         ]
         if any(path.is_relative_to(p) for p in protected):
             raise ProviderFailure("key_unsafe")

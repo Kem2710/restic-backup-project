@@ -226,6 +226,36 @@ def test_ai_missing_key_origin_allowlist_and_stale_confirmation(ai_demo):
 
 
 @pytest.mark.parametrize(
+    "config",
+    [
+        None,
+        [],
+        {},
+        {"sources": "/tmp/source", "repository": "/tmp/repo"},
+        {"sources": ["relative"], "repository": "/tmp/repo"},
+        {"sources": ["/tmp/source"], "repository": None},
+    ],
+)
+def test_ai_refuses_malformed_backup_config_without_calling_provider(ai_demo, config):
+    client, settings, _db, job, fake = ai_demo
+    settings.backup_config.write_text(json.dumps(config))
+    assert preview(client, job)["availability"] == "key_invalid"
+    assert send(client, job).status_code == 503
+    assert not fake.calls
+
+
+def test_ai_ignores_non_string_diagnostic_signals(ai_demo):
+    client, _settings, db, job, _fake = ai_demo
+    with db.sessions.begin() as session:
+        session.get(BackupJob, job).diagnostics_json = json.dumps(
+            {"signals": [{"unexpected": "value"}, ["nested"], None, 1]}
+        )
+    result = preview(client, job)
+    assert not result["sufficient_evidence"]
+    assert not any(e["code"] == "signal" for e in result["payload"]["evidence"])
+
+
+@pytest.mark.parametrize(
     "mode",
     [
         "quota",

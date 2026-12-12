@@ -133,7 +133,7 @@ def snapshot(database, settings, job_id, retry_of=""):
                 add("diagnostics", key, value)
         valid_signals = []
         for signal in diag.get("signals", []) if isinstance(diag.get("signals"), list) else []:
-            if signal in SIGNALS and signal not in valid_signals:
+            if isinstance(signal, str) and signal in SIGNALS and signal not in valid_signals:
                 valid_signals.append(signal)
                 add("structured_diagnostic", "signal", signal)
         # Chỉ trường kiểu đóng của end event khớp correlation/action/config/kho.

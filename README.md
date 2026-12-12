@@ -25,6 +25,8 @@ Demo và kiểm thử chỉ dùng dữ liệu giả trong thư mục mới dư�
 
 Tài liệu: [bắt đầu nhanh bằng tiếng Việt](docs/QUICKSTART.vi.md), [kịch bản trình bày khoảng 10 phút](docs/DEMO.vi.md), [kết quả kiểm thử](docs/TEST-RESULTS.md), [systemd](docs/SYSTEMD.md), [nguồn tham khảo](docs/REFERENCES.md).
 
+Để chuẩn bị môi trường và chạy web/worker bằng các script `setup.sh`, `start.sh`, `stop.sh`, xem [hướng dẫn chạy cục bộ](docs/LOCAL-SCRIPTS.md).
+
 ## 2. Chức năng
 
 - Kiểm tra môi trường; tạo, xem và cập nhật cấu hình JSON an toàn, không thực thi cấu hình.

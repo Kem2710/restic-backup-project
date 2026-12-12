@@ -57,11 +57,11 @@ Khi thiếu bằng chứng, không cho nhận danh sách nguyên nhân cụ th�
 
 ## SDK và model
 
-Dùng SDK (bộ thư viện phát triển) Python chính thức **google-genai 3.6.1**, khóa phiên bản cùng dependency trong `web/requirements.lock`. Dùng Gemini Developer API `v1`, `client.aio.models.generate_content`, endpoint cố định của Google, JSON Schema/Pydantic và giới hạn token. Không dùng tool, function calling tự động, Interactions lưu hội thoại, upload file, SFTP, MCP hoặc framework agent.
+Dùng SDK (bộ thư viện phát triển) Python chính thức **google-genai 3.9.0**, khóa phiên bản cùng dependency trong `web/requirements.lock`. Dùng Gemini Developer API `v1`, `client.aio.models.generate_content`, endpoint cố định của Google, JSON Schema/Pydantic và giới hạn token. Không dùng tool, function calling tự động, Interactions lưu hội thoại, upload file, SFTP, MCP hoặc framework agent. Kiểm thử tương thích SDK dùng transport giả; chưa xác nhận thành công với Gemini thật sau nâng cấp.
 
 Model (mô hình AI) **không có mặc định tự chọn**: `ai_model=""`, người quản trị chọn model cụ thể phía server. Khi tra cứu ngày 24/11/2026, [danh mục chính thức](https://ai.google.dev/gemini-api/docs/models) ghi `gemini-3.8-flash` là Stable; đây là ví dụ cấu hình trong tài liệu, không phải model hardcode trong code. Kiểm tra model còn khả dụng và có structured output trong tài khoản của bạn trước lần gọi thật. Không dùng alias tự đổi hoặc model preview chỉ vì trông mới hơn. Nếu model không khả dụng, hiển thị lỗi và không tự thay model.
 
-Nguồn đối chiếu: [SDK chính thức](https://googleapis.github.io/python-genai/), [gói SDK](https://pypi.org/project/google-genai/3.6.1/), [structured output](https://ai.google.dev/gemini-api/docs/structured-output), [quản lý API key](https://ai.google.dev/gemini-api/docs/api-key), [JSON lỗi Restic 0.18.1](https://github.com/restic/restic/blob/v0.18.1/internal/ui/backup/json.go). Không sửa nội dung giấy phép/tài liệu của các thư viện.
+Nguồn đối chiếu: [SDK chính thức](https://googleapis.github.io/python-genai/), [gói SDK](https://pypi.org/project/google-genai/3.9.0/), [structured output](https://ai.google.dev/gemini-api/docs/structured-output), [quản lý API key](https://ai.google.dev/gemini-api/docs/api-key), [JSON lỗi Restic 0.18.1](https://github.com/restic/restic/blob/v0.18.1/internal/ui/backup/json.go). Không sửa nội dung giấy phép/tài liệu của các thư viện.
 
 ## Nâng cấp demo/admin hiện có
 

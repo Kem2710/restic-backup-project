@@ -140,8 +140,17 @@ def test_real_management_browser_policy_check_retention(real_demo):  # noqa: F81
         expect(page.locator("#data-area")).to_contain_text(
             "Phạm vi & điều khiển lịch", timeout=15000
         )
-        # Unit thực của tài khoản chưa chứng thực cấu hình tạm; chỉ đọc, không điều khiển.
-        expect(page.get_by_role("button", name="Xem trước lịch")).to_be_disabled()
+        # Không thay timer thật: account có thể chưa cài unit, hoặc có unit
+        # không thuộc cấu hình test. Chỉ trường hợp absent cho phép xem trước cài mới.
+        scope = page.request.get(settings.origin + "/api/schedule/scope")
+        assert scope.status == 200
+        state = scope.json()["state"]
+        preview = page.get_by_role("button", name="Xem trước lịch")
+        if state == "absent":
+            expect(preview).to_be_enabled()
+        else:
+            assert state in {"unverified", "unreachable"}
+            expect(preview).to_be_disabled()
         page.screenshot(path=str(screenshots / "schedule-scope.png"), full_page=True)
         assert not errors, errors
     assert json.loads(cli("snapshots", "--json").stdout) == snapshots

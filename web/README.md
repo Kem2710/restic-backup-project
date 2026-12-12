@@ -98,7 +98,7 @@ Mở **http://127.0.0.1:8000/login**, nhập tài khoản vừa tạo. Không đ
 - `http://127.0.0.1:8000/api/audit?limit=10&offset=0`
 - `http://127.0.0.1:8000/api/schedule`
 
-`GET /healthz` chỉ trả `{"status":"ok"}`, không gọi backup hoặc tiết lộ đường dẫn. Chưa đăng nhập, các API quản trị trả **401**. Không có tài khoản đăng ký công khai, vai trò khác, endpoint backup/restore/config/timer control.
+`GET /healthz` chỉ trả `{"status":"ok"}`, không gọi backup hoặc tiết lộ đường dẫn. Chưa đăng nhập, các API quản trị trả **401**. Không có đăng ký công khai hay vai trò khác. Các API backup, restore, chính sách và điều khiển lịch đã được bổ sung ở các đợt sau; từng quyền ghi mặc định tắt và cần được bật chủ động như mô tả trong phần settings.
 
 Để kiểm tra có thứ tự bằng một terminal khác, đặt **đúng đường dẫn settings đã in ở bước 2** (không phải mật khẩu):
 
